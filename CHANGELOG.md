@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5
+
+- Serve the full settings page and its font locally, without a hosted settings bridge.
+- Require a session token and reject cross-origin requests to local settings APIs.
+- Limit device-picker click samples to temporary in-memory capture and remove per-click logging.
+- Remove the legacy helper input-injection endpoint and add local API security checks.
+
 ## 1.0.4
 
 - Stopped shipping PluginApi runtime files inside the plugin package.

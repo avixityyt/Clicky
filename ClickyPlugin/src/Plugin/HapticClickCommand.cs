@@ -57,7 +57,6 @@ internal sealed class HapticClickCommand
         }
 
         this._pluginEvents.RaiseEvent(eventName);
-        Logger.Verbose($"Raised haptic event '{eventName}'.");
     }
 
     public void Preview(string waveform)

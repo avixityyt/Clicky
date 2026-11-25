@@ -33,6 +33,21 @@ dotnet build .\ClickyPlugin\src\ClickyPlugin.csproj
 
 The current release package keeps mouse input handling inside the plugin, so the packaged `.lplug4` does not rely on a separate helper executable.
 
+To build without installing or reloading the plugin and run the security checks:
+
+```powershell
+dotnet build .\ClickyPlugin\ClickyPlugin.sln -c Release -p:ClickySkipInstall=true
+dotnet run --project .\tests\ClickySecurityChecks\ClickySecurityChecks.csproj
+logiplugintool pack .\ClickyPlugin\bin\Release .\ClickyPlugin\Clicky-1.0.5.lplug4
+logiplugintool verify .\ClickyPlugin\Clicky-1.0.5.lplug4
+```
+
+## Settings and Privacy
+
+Use the **Open Clicky Settings** action in Logitech Options+ to open the page served by the plugin on its loopback address. The page and its font are bundled with the plugin and work without the website. Settings APIs require a per-run token and reject requests from other browser origins.
+
+Clicky processes mouse clicks locally for haptic feedback. During device selection, up to 32 recent samples are kept in memory and cleared shortly after the picker stops polling. The local API is designed to protect against websites, not malicious programs already running under the same Windows account. Older plugin versions used the hosted settings page and should be updated.
+
 ## Repository Layout
 
 ```text
@@ -53,8 +68,8 @@ README.md
 ### The settings page does not connect
 
 - Open Clicky from Logitech Options+ first.
-- Check `http://127.0.0.1:65439/health` on the same machine.
-- Reload `https://clicky.dzintarsit.lv/settings/` after the plugin is open.
+- Run the **Open Clicky Settings** action again. The local port may change if the preferred port is in use.
+- Check that Logitech Options+ and the plugin are running on the same PC.
 
 ### Haptics do not fire
 

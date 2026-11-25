@@ -1,0 +1,1682 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+html {
+  background: var(--color-paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  min-width: 320px;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at top left, color-mix(in oklab, var(--color-accent) 16%, transparent), transparent 30rem),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-panel-2) 22%, transparent), transparent 12rem),
+    var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -12rem;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.9;
+  will-change: transform, opacity;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at 18% 22%, color-mix(in oklab, var(--color-accent) 28%, transparent), transparent 22rem),
+    radial-gradient(circle at 78% 18%, color-mix(in oklab, var(--color-focus) 20%, transparent), transparent 26rem),
+    radial-gradient(circle at 62% 72%, color-mix(in oklab, var(--color-panel-2) 36%, transparent), transparent 28rem);
+  animation: ambient-float-a 22s ease-in-out infinite alternate;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 82% 78%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 20rem),
+    radial-gradient(circle at 28% 82%, color-mix(in oklab, var(--color-focus) 16%, transparent), transparent 24rem),
+    radial-gradient(circle at 52% 28%, color-mix(in oklab, var(--color-panel) 40%, transparent), transparent 26rem);
+  opacity: 0.62;
+  animation: ambient-float-b 28s ease-in-out infinite alternate;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+video {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  min-width: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+p,
+li,
+dd {
+  color: var(--color-ink-2);
+  font-size: var(--text-md);
+  line-height: 1.7;
+}
+
+dt {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+code {
+  padding: 0.12rem 0.34rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 85%, transparent);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--color-panel) 88%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.shell {
+  width: min(calc(100% - 2.5rem), 1160px);
+  margin: 0 auto;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.site-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 4.5rem;
+  padding: 0.9rem 0;
+  border-bottom: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--color-accent) 22%, var(--color-panel));
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 80%, transparent);
+  overflow: hidden;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-text {
+  display: grid;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.brand-name {
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.brand-slogan {
+  color: var(--color-ink-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.site-nav a,
+.footer-links a {
+  color: var(--color-ink-2);
+  font-size: 0.97rem;
+  font-weight: 600;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"],
+.footer-links a:hover {
+  color: var(--color-ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.button,
+.theme-toggle {
+  appearance: none;
+  min-height: 2.9rem;
+  padding: 0.72rem 1rem;
+  border: var(--rule-width) solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    opacity var(--dur-short) var(--ease-out);
+}
+
+.button:disabled,
+.theme-toggle:disabled {
+  opacity: 0.56;
+  cursor: wait;
+}
+
+.button-primary {
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+}
+
+.button-primary:hover {
+  background: color-mix(in oklab, var(--color-accent) 86%, white);
+}
+
+.button-ghost,
+.theme-toggle {
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-panel) 70%, transparent);
+  border-color: color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.button-ghost:hover,
+.theme-toggle:hover {
+  background: color-mix(in oklab, var(--color-panel-2) 92%, transparent);
+}
+
+html[data-theme="light"] .button-primary:hover {
+  background: color-mix(in oklab, var(--color-accent) 90%, white);
+}
+
+.button-compact {
+  min-height: 2.7rem;
+  padding-inline: 0.95rem;
+}
+
+.theme-toggle {
+  width: 2.9rem;
+  min-width: 2.9rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+.button:focus-visible,
+.theme-toggle:focus-visible,
+.field:focus-visible,
+select:focus-visible,
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.home-main,
+.settings-main,
+.docs-main {
+  display: grid;
+  gap: clamp(2.25rem, 4vw, 3.25rem);
+  padding: var(--space-xl) 0 var(--space-2xl);
+}
+
+.home-intro,
+.home-module,
+.home-closing,
+.settings-header-block,
+.settings-frame,
+.docs-main {
+  min-width: 0;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  justify-items: center;
+  text-align: center;
+  padding-block: 1.1rem 0.35rem;
+}
+
+.intro-copy {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+  justify-items: center;
+}
+
+.intro-copy h1 {
+  max-width: 13.5ch;
+  font-size: var(--text-display);
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.intro-lede {
+  max-width: 38rem;
+  font-size: var(--text-lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.35rem;
+}
+
+.home-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-bottom: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  background: color-mix(in oklab, var(--color-panel) 46%, transparent);
+}
+
+.proof-tile {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+}
+
+.proof-tile + .proof-tile {
+  border-left: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.proof-label {
+  color: var(--color-ink-2);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.proof-tile strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.proof-tile p {
+  max-width: 24rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.home-module {
+  display: grid;
+  grid-template-columns: minmax(0, 0.56fr) minmax(0, 0.44fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.home-module-reverse .module-copy {
+  order: 2;
+}
+
+.home-module-reverse .module-proof {
+  order: 1;
+}
+
+.module-copy {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.module-copy h2,
+.settings-header-block h1,
+.doc-header h1 {
+  font-size: var(--text-display-s);
+  line-height: 0.96;
+}
+
+.closing-block h2,
+.settings-section h2,
+.doc-aside h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  line-height: 0.98;
+}
+
+.module-proof {
+  min-width: 0;
+  padding: var(--space-sm);
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-panel) 78%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.setup-video {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  border-radius: calc(var(--radius-card) - 0.2rem);
+  object-fit: cover;
+  background: var(--color-paper-2);
+}
+
+.setup-guide-card {
+  display: grid;
+  gap: 0.85rem;
+  min-height: 0;
+  padding: 1rem;
+  border-radius: calc(var(--radius-card) - 0.2rem);
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--color-panel-2) 88%, transparent), color-mix(in oklab, var(--color-panel) 72%, transparent));
+}
+
+.setup-guide-visual {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.setup-guide-media {
+  display: block;
+}
+
+.setup-guide-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 0.9rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--color-panel) 74%, transparent);
+}
+
+.setup-guide-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  border-radius: 999px;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.setup-guide-step strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+}
+
+.setup-guide-step-image-wrap {
+  margin-top: 0.65rem;
+}
+
+.setup-guide-image,
+.setup-guide-step-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.85rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  background: color-mix(in oklab, var(--color-panel-2) 72%, transparent);
+}
+
+.setup-steps {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.inline-link {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 72%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+.inline-link:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.sequence-list {
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.sequence-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.4fr) minmax(0, 0.6fr);
+  gap: var(--space-md);
+  padding: 1.35rem 0;
+  border-bottom: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  min-width: 0;
+}
+
+.sequence-index {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.sequence-title h2,
+.doc-section h2,
+.settings-row-copy h3,
+.sidebar-section h3 {
+  font-size: var(--text-xl);
+}
+
+.home-closing {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  align-items: center;
+  padding-top: 1.25rem;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.closing-block {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.closing-block p {
+  max-width: 42rem;
+}
+
+.settings-header-block {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  align-items: flex-end;
+}
+
+.settings-header-block > div:first-child {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 42rem;
+}
+
+.settings-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-panel) 72%, transparent);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.settings-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 1.6rem;
+  min-width: 0;
+  align-self: start;
+}
+
+.settings-sidebar {
+  display: grid;
+  gap: 0;
+  background: color-mix(in oklab, var(--color-panel-2) 72%, transparent);
+  border-left: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  min-width: 0;
+}
+
+.settings-section,
+.sidebar-section {
+  display: grid;
+  gap: var(--space-sm);
+  padding: 1.35rem 0;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.settings-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sidebar-section {
+  padding: 1.35rem;
+}
+
+.sidebar-section:first-child {
+  border-top: 0;
+}
+
+.developer-only[hidden] {
+  display: none !important;
+}
+
+.settings-section-master {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.settings-intro-copy {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 38rem;
+}
+
+.settings-list {
+  display: grid;
+  gap: 0;
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+  gap: var(--space-md);
+  padding: 1.1rem 0;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  min-width: 0;
+}
+
+.settings-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.settings-row-copy {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.settings-row-copy h3 {
+  font-size: var(--text-lg);
+}
+
+.settings-row-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: center;
+  min-width: 0;
+}
+
+.row-field-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: 1.3rem;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.settings-action-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.preview-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.preset-grid,
+.utility-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.utility-actions-single {
+  grid-template-columns: 1fr;
+}
+
+.field-stack {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field-label {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.diagnostics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.diagnostics-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.diagnostics-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.diagnostics-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.diagnostics-row:last-child {
+  padding-bottom: 0;
+}
+
+.diagnostics-row dd {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: right;
+}
+
+.diagnostics-row dd[data-state="good"] {
+  color: var(--color-success);
+}
+
+.diagnostics-row dd[data-state="bad"] {
+  color: var(--color-danger);
+}
+
+.diagnostics-row dd[data-state="muted"] {
+  color: var(--color-ink-2);
+}
+
+.input-trace-block {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 0.9rem;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.device-binding-meta {
+  font-size: var(--text-sm);
+}
+
+.device-binding-warning,
+.device-picker-item-warning {
+  color: var(--color-danger);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.device-picker-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: color-mix(in oklab, var(--color-paper) 60%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.device-picker-modal[hidden] {
+  display: none !important;
+}
+
+.device-picker-card {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 42rem);
+  max-height: min(100vh - 3rem, 44rem);
+  padding: 1.3rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-panel) 92%, transparent);
+  box-shadow: var(--shadow-soft);
+  overflow: auto;
+}
+
+.device-picker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+
+.device-picker-head > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.device-picker-eyebrow {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.device-picker-head h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 0.96;
+}
+
+.device-picker-copy,
+.device-picker-status {
+  font-size: var(--text-sm);
+}
+
+.device-picker-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0.65rem 0.85rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-panel-2) 72%, transparent);
+  color: var(--color-ink);
+}
+
+.device-picker-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.device-picker-empty {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.device-picker-item {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--color-panel) 72%, transparent);
+}
+
+.device-picker-item.is-selected {
+  border-color: color-mix(in oklab, var(--color-success) 52%, var(--color-rule));
+}
+
+.device-picker-item.is-unsupported {
+  border-color: color-mix(in oklab, var(--color-danger) 36%, var(--color-rule));
+}
+
+.device-picker-item-main {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.device-picker-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.device-picker-item-head strong {
+  color: var(--color-ink);
+  font-size: var(--text-md);
+}
+
+.device-picker-item-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.8rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  background: color-mix(in oklab, var(--color-panel-2) 82%, transparent);
+}
+
+.device-picker-item.is-selected .device-picker-item-badge {
+  border-color: color-mix(in oklab, var(--color-success) 52%, var(--color-rule));
+}
+
+.device-picker-item-meta,
+.device-picker-item-path {
+  color: var(--color-ink-2);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.device-picker-item-stats {
+  color: var(--color-ink-2);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.device-picker-item-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-picker-actions,
+.device-picker-item-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.input-trace-head {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.input-trace-head h4 {
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.input-trace-head span {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.input-trace-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.input-trace-empty {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.input-trace-item {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.8rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--color-panel) 68%, transparent);
+}
+
+.input-trace-item.is-allowed {
+  border-color: color-mix(in oklab, var(--color-success) 50%, var(--color-rule));
+}
+
+.input-trace-item.is-blocked {
+  border-color: color-mix(in oklab, var(--color-danger) 40%, var(--color-rule));
+}
+
+.input-trace-main,
+.input-trace-side {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.input-trace-main strong,
+.input-trace-side span {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.input-trace-main span {
+  color: var(--color-ink-2);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.input-trace-side code {
+  display: block;
+  overflow: hidden;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docs-main {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+}
+
+.setup-page-main {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  padding: var(--space-xl) 0 var(--space-2xl);
+}
+
+.setup-page-guide {
+  display: grid;
+  gap: 1rem;
+}
+
+.setup-page-copy {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.setup-page-media-copy {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.setup-page-copy h2 {
+  font-size: var(--text-display-s);
+  line-height: 0.96;
+}
+
+.setup-page-media-copy h2 {
+  font-size: var(--text-display-s);
+  line-height: 0.96;
+}
+
+.setup-page-media-block {
+  min-width: 0;
+}
+
+.doc-article {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  max-width: 45rem;
+}
+
+.doc-header {
+  display: grid;
+  gap: 0.7rem;
+  padding-bottom: 1.4rem;
+}
+
+.doc-header h1 {
+  font-size: var(--text-display-s);
+}
+
+.doc-section {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.3rem 0;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.doc-aside {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-panel) 70%, transparent);
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.plain-list-tight {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 1.35rem 0 2.4rem;
+  border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+}
+
+.footer-branding {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.footer-branding p {
+  max-width: 19rem;
+}
+
+.footer-branding .footer-disclaimer {
+  max-width: 32rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: color-mix(in oklab, var(--color-copy) 88%, var(--color-ink) 12%);
+}
+
+.footer-title {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.1rem;
+}
+
+.connection-pill,
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.7rem;
+  padding: 0.65rem 0.9rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-panel) 70%, transparent);
+  color: var(--color-ink);
+}
+
+.connection-pill[data-state="connected"] {
+  border-color: color-mix(in oklab, var(--color-success) 55%, var(--color-rule));
+}
+
+.connection-pill[data-state="disconnected"] {
+  border-color: color-mix(in oklab, var(--color-danger) 50%, var(--color-rule));
+}
+
+.connection-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.connection-pill[data-state="connected"] .connection-dot {
+  background: var(--color-success);
+}
+
+.connection-pill[data-state="disconnected"] .connection-dot {
+  background: var(--color-danger);
+}
+
+.status {
+  color: var(--color-ink-2);
+}
+
+.status.error {
+  color: var(--color-danger);
+}
+
+.status.success {
+  color: var(--color-success);
+}
+
+.settings-page.is-loading .settings-frame,
+.settings-page.is-loading .settings-header-block,
+.settings-page.is-loading .settings-actions,
+.settings-page.is-loading .settings-sidebar,
+.settings-page.is-loading .settings-list {
+  pointer-events: none;
+}
+
+.settings-page.is-loading .loading-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.settings-page.is-loading .settings-frame {
+  position: relative;
+}
+
+.settings-page.is-loading .settings-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, white 14%, transparent) 45%,
+      transparent 100%
+    );
+  transform: translateX(-100%);
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.settings-page.is-loading .settings-header-block h1,
+.settings-page.is-loading .settings-header-block p,
+.settings-page.is-loading .settings-section h2,
+.settings-page.is-loading .settings-section p,
+.settings-page.is-loading .settings-row-copy h3,
+.settings-page.is-loading .settings-row-copy p,
+.settings-page.is-loading .sidebar-section h2,
+.settings-page.is-loading .sidebar-section h3,
+.settings-page.is-loading .sidebar-section p,
+.settings-page.is-loading .sidebar-section li,
+.settings-page.is-loading .sidebar-section .inline-link,
+.settings-page.is-loading .diagnostics-row dd,
+.settings-page.is-loading .status,
+.settings-page.is-loading .switch-label,
+.settings-page.is-loading .connection-label-text {
+  color: transparent;
+}
+
+.settings-page.is-loading .settings-header-block h1,
+.settings-page.is-loading .settings-header-block p,
+.settings-page.is-loading .settings-section h2,
+.settings-page.is-loading .settings-section p,
+.settings-page.is-loading .settings-row-copy h3,
+.settings-page.is-loading .settings-row-copy p,
+.settings-page.is-loading .sidebar-section h2,
+.settings-page.is-loading .sidebar-section h3,
+.settings-page.is-loading .sidebar-section p,
+.settings-page.is-loading .sidebar-section li,
+.settings-page.is-loading .sidebar-section .inline-link,
+.settings-page.is-loading .diagnostics-row dd,
+.settings-page.is-loading .status,
+.settings-page.is-loading .switch-label,
+.settings-page.is-loading #connectionLabel {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-panel-2) 86%, white 8%);
+}
+
+.settings-page.is-loading .settings-header-block h1 {
+  width: min(100%, 18rem);
+  min-height: 3.3rem;
+}
+
+.settings-page.is-loading .settings-header-block p {
+  width: min(100%, 28rem);
+  min-height: 1.15rem;
+}
+
+.settings-page.is-loading .settings-section h2,
+.settings-page.is-loading .sidebar-section h2,
+.settings-page.is-loading .sidebar-section h3 {
+  width: min(100%, 10rem);
+  min-height: 2rem;
+}
+
+.settings-page.is-loading .settings-intro-copy p,
+.settings-page.is-loading .settings-section-master p,
+.settings-page.is-loading .sidebar-section p {
+  width: min(100%, 20rem);
+  min-height: 1rem;
+}
+
+.settings-page.is-loading .settings-row-copy h3 {
+  width: 7rem;
+  min-height: 1.35rem;
+}
+
+.settings-page.is-loading .settings-row-copy p {
+  width: min(100%, 15rem);
+  min-height: 1rem;
+}
+
+.settings-page.is-loading .sidebar-section li {
+  width: min(100%, 9rem);
+  min-height: 1rem;
+  list-style: none;
+}
+
+.settings-page.is-loading .diagnostics-row dd {
+  width: 8rem;
+  min-height: 1rem;
+}
+
+.settings-page.is-loading #connectionLabel {
+  display: inline-block;
+  width: 10rem;
+  min-height: 1rem;
+}
+
+.settings-page.is-loading .field,
+.settings-page.is-loading .button,
+.settings-page.is-loading .connection-pill,
+.settings-page.is-loading .switch-track {
+  color: transparent;
+  border-color: color-mix(in oklab, var(--color-rule) 72%, transparent);
+  background: color-mix(in oklab, var(--color-panel-2) 78%, white 6%);
+}
+
+.settings-page.is-loading .field,
+.settings-page.is-loading .button,
+.settings-page.is-loading .switch {
+  box-shadow: none;
+}
+
+.settings-page.is-loading .switch-track::after {
+  background: color-mix(in oklab, white 85%, var(--color-panel));
+}
+
+.settings-page.is-loading .connection-dot {
+  background: color-mix(in oklab, var(--color-panel-2) 70%, white 15%);
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: color-mix(in oklab, var(--color-paper) 52%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-short) var(--ease-out);
+  z-index: 100;
+}
+
+.loading-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.loading-card {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+  width: min(100%, 20rem);
+  padding: 1rem;
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-panel) 88%, transparent);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.loading-card-gif {
+  display: block;
+  width: min(100%, 12rem);
+  height: auto;
+  border-radius: calc(var(--radius-card) - 0.35rem);
+}
+
+.loading-card-label {
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@keyframes skeleton-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ambient-float-a {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-float-b {
+  0% {
+    transform: translate3d(1%, 1.5%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1.08);
+  }
+}
+
+.field,
+select {
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: 0.72rem 0.9rem;
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-panel-2) 56%, transparent);
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  border-radius: var(--radius-input);
+  outline: none;
+}
+
+html[data-theme="light"] .field,
+html[data-theme="light"] select {
+  background: var(--color-panel);
+}
+
+.switch {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  gap: 0.7rem;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch-track {
+  position: relative;
+  width: 2.9rem;
+  height: 1.65rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-ink-2) 24%, transparent);
+}
+
+html[data-theme="light"] .switch-track {
+  background: color-mix(in oklab, var(--color-ink) 14%, transparent);
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 0.16rem;
+  left: 0.16rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.switch input:checked + .switch-track {
+  background: var(--color-focus);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(1.42rem);
+}
+
+@media (max-width: 1080px) {
+  .home-intro,
+  .home-module,
+  .settings-frame,
+  .docs-main {
+    grid-template-columns: 1fr;
+  }
+
+  .home-proof-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .proof-tile + .proof-tile {
+    border-left: 0;
+    border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  }
+
+  .home-module-reverse .module-copy,
+  .home-module-reverse .module-proof {
+    order: initial;
+  }
+
+  .settings-sidebar {
+    border-left: 0;
+    border-top: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 72%, transparent);
+  }
+
+  .doc-article {
+    max-width: none;
+  }
+
+  .doc-aside {
+    position: static;
+    top: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .sequence-row,
+  .settings-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(calc(100% - 1.5rem), 1160px);
+  }
+
+  .site-header {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: var(--space-sm);
+  }
+
+  .site-nav,
+  .header-actions,
+  .footer-links {
+    justify-content: start;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .intro-copy h1,
+  .module-copy h2,
+  .closing-block h2,
+  .settings-header-block h1,
+  .doc-header h1 {
+    font-size: clamp(2rem, 10vw, 2.9rem);
+  }
+
+  .hero-actions,
+  .settings-action-group {
+    width: 100%;
+  }
+
+  .hero-actions > *,
+  .settings-action-group > *,
+  .preset-grid > *,
+  .utility-actions > *,
+  .preview-controls > *,
+  .row-field-group > * {
+    width: 100%;
+  }
+
+  .settings-row-controls,
+  .row-field-group,
+  .preset-grid,
+  .utility-actions,
+  .preview-controls,
+  .home-closing,
+  .settings-header-block,
+  .settings-section-master,
+  .settings-actions,
+  .site-footer {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .settings-row-controls,
+  .row-field-group,
+  .preview-controls {
+    display: grid;
+  }
+
+  .setup-video {
+    min-height: 220px;
+  }
+
+}
+
+/* Homepage: Clicky's three feedback stages. */
+#how.sequence-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  border: 0;
+}
+#how .sequence-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: var(--rule-width) solid color-mix(in oklab, var(--color-rule) 82%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-panel) 58%, var(--color-paper));
+}
+#how .sequence-title h2 { font-size: var(--text-xl); line-height: 1.25; }
+#how .sequence-body { color: var(--color-ink-2); }
+@media (max-width: 860px) {
+  #how.sequence-list { grid-template-columns: 1fr; }
+  #how .sequence-row { gap: var(--space-sm); }
+}
+
+/* Compact mobile navigation; desktop keeps its existing header. */
+.mobile-menu-toggle, .site-nav .mobile-nav-cta { display: none; }
+@media (max-width: 760px) {
+  .mobile-nav-ready.site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-sm);
+    align-items: center;
+    padding: var(--space-sm) 0;
+  }
+  .mobile-nav-ready .brand { gap: .65rem; }
+  .mobile-nav-ready .brand-slogan { font-size: .8rem; }
+  .mobile-nav-ready .brand-mark { width: 2.5rem; height: 2.5rem; }
+  .mobile-nav-ready .header-actions {
+    grid-column: 2; grid-row: 1;
+    width: auto; flex-wrap: nowrap; gap: .5rem;
+  }
+  .mobile-nav-ready .header-actions > a { display: none; }
+  .mobile-nav-ready .theme-toggle { width: 44px; height: 44px; min-height: 44px; }
+  .mobile-menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 64px; padding: .6rem .8rem;
+    color: var(--color-ink); background: var(--color-panel);
+    border: var(--rule-width) solid var(--color-rule);
+    border-radius: var(--radius-input); font: inherit; font-weight: 700;
+    cursor: pointer;
+  }
+  .mobile-menu-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .mobile-nav-ready .site-nav { display: none; }
+  .mobile-nav-ready.menu-open .site-nav {
+    display: flex; flex-direction: column; grid-column: 1 / -1;
+    gap: .25rem; width: 100%; padding-top: var(--space-sm);
+    border-top: var(--rule-width) solid var(--color-rule);
+  }
+  .mobile-nav-ready .site-nav > a {
+    display: flex; align-items: center; min-height: 44px;
+    padding: .65rem .8rem; border-radius: var(--radius-input);
+  }
+  .mobile-nav-ready .site-nav > a:hover { background: var(--color-panel); }
+  .mobile-nav-ready .site-nav .mobile-nav-cta {
+    display: flex; justify-content: center; margin-top: .5rem;
+    color: var(--color-paper);
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-menu-toggle { width: 44px; height: 44px; min-width: 44px; padding: 0; }
+}

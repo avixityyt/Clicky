@@ -8,7 +8,7 @@ internal sealed class ClickyDiagnosticsSnapshot
 
     public string Runtime { get; set; } = string.Empty;
 
-    public string HostedSettingsPage { get; set; } = string.Empty;
+    public string SettingsPage { get; set; } = string.Empty;
 
     public string BridgeBaseUrl { get; set; } = string.Empty;
 

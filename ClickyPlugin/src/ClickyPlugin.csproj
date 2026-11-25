@@ -5,9 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>Loupedeck.ClickyPlugin</RootNamespace>
-    <Version>1.0.4</Version>
-    <AssemblyVersion>1.0.4.0</AssemblyVersion>
-    <FileVersion>1.0.4.0</FileVersion>
+    <Version>1.0.5</Version>
+    <AssemblyVersion>1.0.5.0</AssemblyVersion>
+    <FileVersion>1.0.5.0</FileVersion>
 
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -31,6 +31,7 @@
     <Reference Include="PluginApi">
       <HintPath>$(PluginApiDir)PluginApi.dll</HintPath>
       <Private>false</Private>
+      <CopyLocal>false</CopyLocal>
     </Reference>
   </ItemGroup>
 
@@ -40,16 +41,21 @@
     <None Remove="obj\**" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\settings.html;Assets\settings.js;Assets\theme.js;Assets\styles.css;Assets\tokens.css;Assets\CAnim-optimized.gif;Assets\PlusJakartaSans.ttf" />
+  </ItemGroup>
+
   <Target Name="CopyPackage" AfterTargets="PostBuildEvent">
     <Message Text="Copying package files..." Importance="High" />
     <ItemGroup>
       <PackageFiles Include="package\**\*" />
+      <PackageFiles Include="Assets\PlusJakartaSans-OFL.txt" />
     </ItemGroup>
     <Copy SourceFiles="@(PackageFiles)" DestinationFolder="$(OutputPath)..\%(RecursiveDir)" />
     <Message Text="Package files copied to $(OutputPath)..\" Importance="High" />
   </Target>
 
-  <Target Name="RemoveLegacyInputHelperOutput" BeforeTargets="PostBuild">
+  <Target Name="RemoveLegacyInputHelperOutput" BeforeTargets="PostBuild" Condition="'$(ClickySkipInstall)' != 'true'">
     <Exec
       Condition="$(OS) == 'Windows_NT'"
       Command="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;Get-Process ClickyInputHelper -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath '$(OutputPath)..\tools\ClickyInputHelper' -Recurse -Force -ErrorAction SilentlyContinue; exit 0&quot;"
@@ -61,7 +67,7 @@
     <Delete Files="$(OutputPath)PluginApi.dll;$(OutputPath)PluginApi.xml" />
   </Target>
 
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(ClickySkipInstall)' != 'true'">
     <Exec Condition="$(OS) == 'Windows_NT'" Command="echo $(BaseOutputPath)$(Configuration)\ &gt; &quot;$(PluginDir)$(ProjectName).link&quot;" />
     <Exec Condition="$(OS) != 'Windows_NT'" Command="echo $(BaseOutputPath)$(Configuration)\ &gt; $(PluginDir)$(ProjectName).link" />
     <Message Text="Created plugin link at: $(PluginDir)$(ProjectName).link" Importance="High" />

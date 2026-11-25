@@ -49,7 +49,6 @@ public sealed class ClickyPlugin : Plugin
                 this.BuildDiagnosticsSnapshot,
                 this._inputEventStore,
                 this._selectedPointerDeviceService,
-                this.OnInputEventReceived,
                 () => this._rawInput?.IsActive ?? false);
             this._settingsServer.Start();
 
@@ -133,7 +132,6 @@ public sealed class ClickyPlugin : Plugin
                     return;
                 }
 
-                Logger.Verbose($"Raw input click detected from '{processed.DeviceLabel}' ({processed.Button}).");
                 this._hapticCommand?.Trigger(button, this._settingsService.GetSnapshot());
             }
             catch (Exception ex)
@@ -149,8 +147,6 @@ public sealed class ClickyPlugin : Plugin
         {
             try
             {
-                Logger.Verbose($"Mouse click detected: {e.Button}.");
-
                 if (this._settingsService == null)
                 {
                     return;
@@ -186,14 +182,10 @@ public sealed class ClickyPlugin : Plugin
         this._settingsServer = null;
         this._selectedPointerDeviceService = null;
         this._inputAuthorizer = null;
+        this._inputEventStore?.Dispose();
         this._inputEventStore = null;
         this._settingsService = null;
         this._hapticCommand = null;
-    }
-
-    private ClickyInputEventRecord OnInputEventReceived(ClickyInputEventRecord record)
-    {
-        return this._inputAuthorizer?.Process(record) ?? record;
     }
 
     private ClickyDiagnosticsSnapshot BuildDiagnosticsSnapshot()
@@ -207,7 +199,7 @@ public sealed class ClickyPlugin : Plugin
         {
             PluginVersion = version,
             Runtime = RuntimeInformation.OSDescription,
-            HostedSettingsPage = "https://clicky.dzintarsit.lv/settings/",
+            SettingsPage = this._settingsServer?.RootUrl ?? string.Empty,
             BridgeBaseUrl = bridgeBaseUrl,
             IsWindows = OperatingSystem.IsWindows(),
             MouseHookActive = rawInputActive || fallbackHookActive,

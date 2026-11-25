@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Loupedeck.ClickyPlugin</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickySettingsServer.cs" Link="ClickySettingsServer.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickySettingsService.cs" Link="ClickySettingsService.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickySettings.cs" Link="ClickySettings.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickyDiagnosticsSnapshot.cs" Link="ClickyDiagnosticsSnapshot.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickyInputEventStore.cs" Link="ClickyInputEventStore.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickyInputEventRecord.cs" Link="ClickyInputEventRecord.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickyInputEventsSnapshot.cs" Link="ClickyInputEventsSnapshot.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickyDeviceBindingSnapshot.cs" Link="ClickyDeviceBindingSnapshot.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickySelectedPointerDevice.cs" Link="ClickySelectedPointerDevice.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\ClickySelectedPointerDeviceService.cs" Link="ClickySelectedPointerDeviceService.cs" />
+    <Compile Include="..\..\ClickyPlugin\src\Plugin\HapticWaveformCatalog.cs" Link="HapticWaveformCatalog.cs" />
+    <EmbeddedResource Include="..\..\ClickyPlugin\src\Assets\settings.html;..\..\ClickyPlugin\src\Assets\settings.js;..\..\ClickyPlugin\src\Assets\theme.js;..\..\ClickyPlugin\src\Assets\styles.css;..\..\ClickyPlugin\src\Assets\tokens.css;..\..\ClickyPlugin\src\Assets\CAnim-optimized.gif;..\..\ClickyPlugin\src\Assets\PlusJakartaSans.ttf">
+      <LogicalName>Loupedeck.ClickyPlugin.Assets.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

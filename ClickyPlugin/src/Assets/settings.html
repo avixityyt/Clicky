@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1115">
+  <meta name="clicky-session-token" content="__CLICKY_SESSION_TOKEN__">
+  <title>Clicky Settings | Configure MX Master 4 Haptics</title>
+  <link rel="icon" type="image/gif" href="/assets/CAnim-optimized.gif">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="settings-page is-loading" aria-busy="true">
+  <div class="page-shell">
+    <header class="site-header shell">
+      <a class="brand" href="https://clicky.dzintarsit.lv/">
+        <span class="brand-mark">
+          <img src="/assets/CAnim-optimized.gif" alt="Clicky logo animation">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Clicky</span>
+          <span class="brand-slogan">Clicks, confirmed.</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="https://clicky.dzintarsit.lv/">Home</a>
+        <a href="/" aria-current="page">Settings</a>
+        <a href="https://clicky.dzintarsit.lv/privacy/">Privacy</a>
+        <a href="https://clicky.dzintarsit.lv/terms/">Terms</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span class="sr-only">Switch theme</span>
+        </button>
+        <a class="button button-ghost" href="https://clicky.dzintarsit.lv/">Back to home</a>
+      </div>
+    </header>
+
+    <main class="shell settings-main">
+      <section class="settings-header-block">
+        <div>
+          <h1>Choose the feel for each click.</h1>
+          <p>Settings are served locally while Clicky is active in Logitech Options+.</p>
+        </div>
+
+        <div class="connection-pill" id="connectionPill">
+          <span class="connection-dot"></span>
+          <span id="connectionLabel">Checking Clicky...</span>
+        </div>
+      </section>
+
+      <section class="settings-frame">
+        <div class="settings-column">
+          <section class="settings-section settings-section-master">
+            <div>
+              <h2>Haptic feedback</h2>
+              <p>Turn Clicky on or off without changing the saved button setup.</p>
+            </div>
+            <label class="switch">
+              <input id="enabled" type="checkbox">
+              <span class="switch-track"></span>
+              <span class="switch-label" data-toggle-label="enabled">Enabled</span>
+            </label>
+          </section>
+
+          <section class="settings-section">
+            <div class="settings-intro-copy">
+              <h2>Buttons</h2>
+              <p>Pick a waveform for each mouse button, then test it before saving.</p>
+            </div>
+
+            <div class="settings-list">
+              <article class="settings-row">
+                <div class="settings-row-copy">
+                  <h3>Left click</h3>
+                  <p>Main click for regular selection and action.</p>
+                </div>
+                <div class="settings-row-controls">
+                  <label class="switch switch-compact">
+                    <input id="leftEnabled" type="checkbox">
+                    <span class="switch-track"></span>
+                    <span class="switch-label" data-toggle-label="leftEnabled">On</span>
+                  </label>
+                  <div class="row-field-group">
+                    <select id="leftWaveform" class="field"></select>
+                    <button class="button button-ghost button-compact" type="button" data-preview-target="leftWaveform">Test</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="settings-row">
+                <div class="settings-row-copy">
+                  <h3>Right click</h3>
+                  <p>Context actions and alternate menus.</p>
+                </div>
+                <div class="settings-row-controls">
+                  <label class="switch switch-compact">
+                    <input id="rightEnabled" type="checkbox">
+                    <span class="switch-track"></span>
+                    <span class="switch-label" data-toggle-label="rightEnabled">On</span>
+                  </label>
+                  <div class="row-field-group">
+                    <select id="rightWaveform" class="field"></select>
+                    <button class="button button-ghost button-compact" type="button" data-preview-target="rightWaveform">Test</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="settings-row">
+                <div class="settings-row-copy">
+                  <h3>Middle click</h3>
+                  <p>Wheel click plus tab and scroll actions.</p>
+                </div>
+                <div class="settings-row-controls">
+                  <label class="switch switch-compact">
+                    <input id="middleEnabled" type="checkbox">
+                    <span class="switch-track"></span>
+                    <span class="switch-label" data-toggle-label="middleEnabled">On</span>
+                  </label>
+                  <div class="row-field-group">
+                    <select id="middleWaveform" class="field"></select>
+                    <button class="button button-ghost button-compact" type="button" data-preview-target="middleWaveform">Test</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <footer class="settings-actions">
+            <div id="status" class="status" aria-live="polite">Loading settings...</div>
+            <div class="settings-action-group">
+              <button id="resetButton" class="button button-ghost button-compact" type="button">Reset</button>
+              <button id="saveButton" class="button button-primary button-compact" type="button">Save</button>
+            </div>
+          </footer>
+        </div>
+
+        <aside class="settings-sidebar">
+          <section class="sidebar-section">
+            <h2>Quick presets</h2>
+            <p>Apply a starting point, then fine-tune each button if needed.</p>
+            <div class="preset-grid" id="presetGrid">
+              <button class="button button-ghost button-compact" type="button" data-preset-id="subtle">Subtle</button>
+              <button class="button button-ghost button-compact" type="button" data-preset-id="balanced">Balanced</button>
+              <button class="button button-ghost button-compact" type="button" data-preset-id="punchy">Punchy</button>
+              <button class="button button-ghost button-compact" type="button" data-preset-id="quiet_office">Quiet Office</button>
+            </div>
+          </section>
+
+          <section class="sidebar-section">
+            <h2>Preview</h2>
+            <p>Play one waveform before saving it to a button.</p>
+            <div class="preview-controls">
+              <select id="previewWaveform" class="field"></select>
+              <button id="previewButton" class="button button-primary button-compact" type="button">Play</button>
+            </div>
+          </section>
+
+          <section class="sidebar-section">
+            <h3>Import or export</h3>
+            <p>Back up your Clicky setup as JSON or restore a saved configuration.</p>
+            <div class="utility-actions">
+              <button id="exportButton" class="button button-ghost button-compact" type="button">Export JSON</button>
+              <button id="importButton" class="button button-ghost button-compact" type="button">Import JSON</button>
+            </div>
+            <input id="importFileInput" type="file" accept="application/json,.json" hidden>
+          </section>
+
+          <section class="sidebar-section">
+            <div class="diagnostics-head">
+              <h3>Selected device</h3>
+              <button id="changeDeviceButton" class="button button-ghost button-compact" type="button">Choose again</button>
+            </div>
+            <p id="selectedDeviceSummary">Waiting for device binding...</p>
+            <p class="device-binding-meta" id="selectedDeviceMeta">Clicky can be bound to any detected input entry for stricter filtering.</p>
+            <div class="field-stack">
+              <label class="field-label" for="bindingStrategySelect">Binding strategy</label>
+              <select id="bindingStrategySelect" class="field">
+                <option value="auto">Auto (recommended)</option>
+                <option value="exact_path">Exact device path</option>
+                <option value="vid_pid_connection">VID/PID + connection</option>
+                <option value="source_fingerprint">Observed source fingerprint</option>
+              </select>
+              <p class="device-binding-meta" id="bindingStrategyMeta">Stored on this PC only.</p>
+            </div>
+            <p class="device-binding-warning" id="selectedDeviceWarning" hidden></p>
+            <div class="utility-actions">
+              <button id="openDevicePickerButton" class="button button-ghost button-compact" type="button">Select or change input</button>
+              <button id="captureDeviceButton" class="button button-ghost button-compact" type="button">Start capture</button>
+              <button id="testSelectedDeviceButton" class="button button-ghost button-compact" type="button">Test selected device</button>
+            </div>
+          </section>
+
+          <section class="sidebar-section">
+            <h3>Manage data</h3>
+            <p>Reset Clicky back to defaults or clear the current input selection if you picked the wrong device the first time.</p>
+            <div class="utility-actions utility-actions-single">
+              <button id="clearSavedDataButton" class="button button-ghost button-compact" type="button">Clear saved Clicky data</button>
+            </div>
+          </section>
+
+          <section class="sidebar-section developer-only" id="diagnosticsSection" hidden>
+            <div class="diagnostics-head">
+              <h3>Diagnostics</h3>
+              <button id="refreshDiagnosticsButton" class="button button-ghost button-compact" type="button">Refresh</button>
+            </div>
+            <p>Quick environment checks before first release and for user support.</p>
+            <dl class="diagnostics-list" id="diagnosticsList">
+              <div class="diagnostics-row">
+                <dt>Bridge</dt>
+                <dd id="diagnosticBridge">Checking...</dd>
+              </div>
+              <div class="diagnostics-row">
+                <dt>Mouse input</dt>
+                <dd id="diagnosticHook">Checking...</dd>
+              </div>
+              <div class="diagnostics-row">
+                <dt>Input mode</dt>
+                <dd id="diagnosticInputMode">Checking...</dd>
+              </div>
+              <div class="diagnostics-row">
+                <dt>Runtime</dt>
+                <dd id="diagnosticRuntime">Checking...</dd>
+              </div>
+              <div class="diagnostics-row">
+                <dt>Waveforms</dt>
+                <dd id="diagnosticWaveforms">Checking...</dd>
+              </div>
+              <div class="diagnostics-row">
+                <dt>Loaded at</dt>
+                <dd id="diagnosticLoadedAt">Checking...</dd>
+              </div>
+            </dl>
+            <div class="input-trace-block">
+              <div class="input-trace-head">
+                <h4>Live click trace</h4>
+                <span id="inputTraceSummary">Waiting for input data...</span>
+              </div>
+              <ul class="input-trace-list" id="inputTraceList">
+                <li class="input-trace-empty">No click events captured yet.</li>
+              </ul>
+            </div>
+            <div class="input-trace-block">
+              <div class="input-trace-head">
+                <h4>Observed candidates</h4>
+                <span id="candidateEvolutionSummary">Waiting for device data...</span>
+              </div>
+              <ul class="input-trace-list" id="candidateEvolutionList">
+                <li class="input-trace-empty">No candidates observed yet.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="sidebar-section">
+            <h3>Local settings</h3>
+            <p>This page and your settings stay on this PC.</p>
+          </section>
+
+          <section class="sidebar-section">
+            <h3>Supported now</h3>
+            <ul class="plain-list plain-list-tight">
+              <li>MX Master 4</li>
+            </ul>
+          </section>
+
+          <section class="sidebar-section">
+            <h3>Project</h3>
+            <a class="inline-link" href="https://github.com/avixityyt/Clicky" target="_blank" rel="noreferrer">Open GitHub repository</a>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <div class="footer-branding">
+        <span class="footer-title">Clicky</span>
+        <p>Background haptic feedback for supported Logitech clicks.</p>
+        <p class="footer-disclaimer">Logitech and MX Master are trademarks of Logitech Inc. Clicky is an independent product and is not affiliated with or endorsed by Logitech.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://clicky.dzintarsit.lv/privacy/">Privacy Policy</a>
+        <a href="https://clicky.dzintarsit.lv/terms/">Terms & Conditions</a>
+        <a href="https://github.com/avixityyt/Clicky" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+    <div class="loading-card">
+      <img class="loading-card-gif" src="/assets/CAnim-optimized.gif" alt="Loading Clicky settings">
+      <p class="loading-card-label" id="loadingLabel">Loading settings...</p>
+    </div>
+  </div>
+
+  <div class="device-picker-modal" id="devicePickerModal" hidden aria-hidden="true">
+    <div class="device-picker-card">
+      <div class="device-picker-head">
+        <div>
+          <p class="device-picker-eyebrow">Experimental device binding</p>
+          <h2>Select the input Clicky should follow.</h2>
+        </div>
+        <button id="closeDevicePickerButton" class="button button-ghost button-compact" type="button">Close</button>
+      </div>
+      <p class="device-picker-copy">Click any mouse or pointer once. Clicky will list what it sees below, and then only that selected hardware entry will be used for click-triggered haptics.</p>
+      <div class="device-picker-status" id="devicePickerStatus">Waiting for input data...</div>
+      <ul class="device-picker-list" id="devicePickerList">
+        <li class="device-picker-empty">No input devices have been seen yet.</li>
+      </ul>
+      <div class="device-picker-actions">
+        <button id="captureDeviceButtonModal" class="button button-ghost button-compact" type="button">Capture target clicks</button>
+        <button id="refreshDevicePickerButton" class="button button-ghost button-compact" type="button">Refresh list</button>
+        <button id="clearDeviceBindingButton" class="button button-ghost button-compact" type="button">Clear selection</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/theme.js"></script>
+  <script src="/assets/settings.js"></script>
+</body>
+</html>

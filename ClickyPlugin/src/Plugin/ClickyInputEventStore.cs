@@ -3,15 +3,37 @@ namespace Loupedeck.ClickyPlugin;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 
-internal sealed class ClickyInputEventStore
+internal sealed class ClickyInputEventStore : IDisposable
 {
     private const int MaxEvents = 32;
 
     private readonly object _sync = new();
     private readonly List<ClickyInputEventRecord> _events = [];
+    private readonly Timer _captureTimer;
+    private DateTimeOffset _captureExpiresUtc;
     private int _totalRecorded;
     private DateTimeOffset? _lastInputEventUtc;
+
+    public ClickyInputEventStore()
+    {
+        this._captureTimer = new Timer(this.ExpireCapture, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+    }
+
+    public void EnableCapture()
+    {
+        lock (this._sync)
+        {
+            if (DateTimeOffset.UtcNow >= this._captureExpiresUtc)
+            {
+                this.ClearEvents();
+            }
+
+            this._captureExpiresUtc = DateTimeOffset.UtcNow.AddSeconds(4);
+            this._captureTimer.Change(TimeSpan.FromSeconds(4), Timeout.InfiniteTimeSpan);
+        }
+    }
 
     public void Record(ClickyInputEventRecord record)
     {
@@ -19,6 +41,11 @@ internal sealed class ClickyInputEventStore
 
         lock (this._sync)
         {
+            if (DateTimeOffset.UtcNow >= this._captureExpiresUtc)
+            {
+                return;
+            }
+
             this._events.Insert(0, record);
             if (this._events.Count > MaxEvents)
             {
@@ -62,10 +89,42 @@ internal sealed class ClickyInputEventStore
     {
         lock (this._sync)
         {
-            this._events.Clear();
-            this._totalRecorded = 0;
-            this._lastInputEventUtc = null;
+            this._captureExpiresUtc = DateTimeOffset.MinValue;
+            this._captureTimer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+            this.ClearEvents();
         }
+    }
+
+    public void Dispose()
+    {
+        lock (this._sync)
+        {
+            this._captureExpiresUtc = DateTimeOffset.MinValue;
+            this.ClearEvents();
+            this._captureTimer.Dispose();
+        }
+    }
+
+    private void ExpireCapture(object? state)
+    {
+        lock (this._sync)
+        {
+            var remaining = this._captureExpiresUtc - DateTimeOffset.UtcNow;
+            if (remaining > TimeSpan.Zero)
+            {
+                this._captureTimer.Change(remaining, Timeout.InfiniteTimeSpan);
+                return;
+            }
+
+            this.ClearEvents();
+        }
+    }
+
+    private void ClearEvents()
+    {
+        this._events.Clear();
+        this._totalRecorded = 0;
+        this._lastInputEventUtc = null;
     }
 
     private static ClickyPointerDeviceCandidate[] BuildCandidates(IReadOnlyList<ClickyInputEventRecord> events, ClickySelectedPointerDevice? selectedDevice)

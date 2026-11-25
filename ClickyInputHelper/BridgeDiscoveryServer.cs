@@ -1,7 +1,6 @@
 namespace ClickyInputHelper;
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Text;
@@ -115,17 +114,17 @@ internal sealed class BridgeDiscoveryServer : IDisposable
         {
             var path = context.Request.Url?.AbsolutePath ?? "/";
             var hasOrigin = !string.IsNullOrWhiteSpace(context.Request.Headers["Origin"]);
-            var isAllowedOrigin = ApplyBrowserAccessHeaders(context.Request, context.Response);
+            var isSameOrigin = IsSameOrigin(context.Request.Headers["Origin"]);
 
             if (context.Request.HttpMethod == "OPTIONS")
             {
-                context.Response.StatusCode = hasOrigin && !isAllowedOrigin
+                context.Response.StatusCode = hasOrigin && !isSameOrigin
                     ? (int)HttpStatusCode.Forbidden
                     : (int)HttpStatusCode.NoContent;
                 return;
             }
 
-            if (hasOrigin && !isAllowedOrigin)
+            if (hasOrigin && !isSameOrigin)
             {
                 context.Response.StatusCode = (int)HttpStatusCode.Forbidden;
                 await WriteResponseAsync(context.Response, "text/plain; charset=utf-8", "Origin not allowed").ConfigureAwait(false);
@@ -191,38 +190,12 @@ internal sealed class BridgeDiscoveryServer : IDisposable
         return this._defaultBridgeBaseUrl;
     }
 
-    private static bool ApplyBrowserAccessHeaders(HttpListenerRequest request, HttpListenerResponse response)
+    private static bool IsSameOrigin(string? origin)
     {
-        var origin = request.Headers["Origin"];
-        if (!IsAllowedOrigin(origin))
-        {
-            return false;
-        }
-
-        response.Headers["Access-Control-Allow-Origin"] = origin!;
-        response.Headers["Access-Control-Allow-Methods"] = "GET, OPTIONS";
-        response.Headers["Access-Control-Allow-Headers"] = "Content-Type";
-        response.Headers["Access-Control-Allow-Private-Network"] = "true";
-        response.Headers["Vary"] = "Origin";
-        return true;
-    }
-
-    private static bool IsAllowedOrigin(string? origin)
-    {
-        if (string.IsNullOrWhiteSpace(origin) || !Uri.TryCreate(origin, UriKind.Absolute, out var uri))
-        {
-            return false;
-        }
-
-        if (string.Equals(uri.Host, "clicky.dzintarsit.lv", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(uri.Host, "dzintarsit.lv", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(uri.Host, "node.dzintarsit.lv", StringComparison.OrdinalIgnoreCase))
-        {
-            return true;
-        }
-
-        return string.Equals(uri.Host, "127.0.0.1", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(uri.Host, "localhost", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(
+            origin,
+            $"http://127.0.0.1:{HelperOptions.DefaultDiscoveryPort}",
+            StringComparison.OrdinalIgnoreCase);
     }
 
     private static async Task WriteResponseAsync(HttpListenerResponse response, string contentType, string body)
