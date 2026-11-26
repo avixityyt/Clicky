@@ -2,98 +2,82 @@
 
 ![Clicky logo](ClickyPlugin/src/package/metadata/Icon256x256.png)
 
-Clicky is a free and open-source Logitech Options+ plugin that adds haptic feedback to supported mouse clicks.
+Clicky is a free, open-source Logitech Options+ plugin for adding haptic feedback to supported mouse clicks on Windows.
 
-Homepage: https://clicky.dzintarsit.lv/
+Project site: https://clicky.dzintarsit.lv/
 
-## Requirements
+## Features
+
+- Configure haptic waveforms independently for left, right, and middle clicks.
+- Preview waveforms and choose from presets.
+- Import and export settings as JSON.
+- Select a pointer device when more than one mouse is connected.
+- Open settings locally through Logitech Options+.
+
+## Compatibility
 
 - Windows
-- .NET 8 SDK
 - Logitech Options+
-- `PluginApi.dll` available through a local Logi Plugin Service install
+- A supported Logitech mouse with haptic feedback; current device focus is MX Master 4.
 
-## Current Device Focus
+Device support depends on the mouse and its firmware. Behavior may vary across models.
 
-- MX Master 4
+## Install
 
-## Build
+There is not yet a downloadable package on [GitHub Releases](https://github.com/avixityyt/Clicky/releases). Build and verify a local `.lplug4` package using the steps below, then install it through Logitech's plugin installation flow. Open **Clicky Settings** in Logitech Options+ to configure the plugin.
 
-From the solution:
+## Privacy and Security
 
-```powershell
-dotnet build .\ClickyPlugin\ClickyPlugin.sln
-```
+The settings page and its font are bundled with the plugin and served from the local computer. The plugin does not need the project website to open settings. Local settings API requests require a per-run token and reject requests from other browser origins.
 
-Or from the plugin project directly:
+Click events are processed locally for haptic feedback. Device selection temporarily captures up to 32 recent samples in memory; samples expire shortly after the picker stops polling. This protects the local API from browser-based cross-origin requests, not from other software already running under the same Windows account.
 
-```powershell
-dotnet build .\ClickyPlugin\src\ClickyPlugin.csproj
-```
+## Build and Test
 
-The current release package keeps mouse input handling inside the plugin, so the packaged `.lplug4` does not rely on a separate helper executable.
+Requirements: .NET 8 SDK, Logitech Options+ / Plugin Service, and the Logitech `PluginApi.dll` available to the build.
 
-To build without installing or reloading the plugin and run the security checks:
+Build without installing or reloading a local plugin:
 
 ```powershell
 dotnet build .\ClickyPlugin\ClickyPlugin.sln -c Release -p:ClickySkipInstall=true
 dotnet run --project .\tests\ClickySecurityChecks\ClickySecurityChecks.csproj
+```
+
+To package and verify a release build, install `logiplugintool` and run:
+
+```powershell
 logiplugintool pack .\ClickyPlugin\bin\Release .\ClickyPlugin\Clicky-1.0.5.lplug4
 logiplugintool verify .\ClickyPlugin\Clicky-1.0.5.lplug4
 ```
 
-## Settings and Privacy
-
-Use the **Open Clicky Settings** action in Logitech Options+ to open the page served by the plugin on its loopback address. The page and its font are bundled with the plugin and work without the website. Settings APIs require a per-run token and reject requests from other browser origins.
-
-Clicky processes mouse clicks locally for haptic feedback. During device selection, up to 32 recent samples are kept in memory and cleared shortly after the picker stops polling. The local API is designed to protect against websites, not malicious programs already running under the same Windows account. Older plugin versions used the hosted settings page and should be updated.
-
 ## Repository Layout
 
 ```text
-ClickyPlugin/
-  ClickyPlugin.sln
-  manifest.json
-  src/
-ClickyInputHelper/
-LICENSE
-NOTICE
-README.md
+ClickyPlugin/       Logitech Options+ plugin and package metadata
+ClickyInputHelper/  Supporting helper utilities; not included in the current plugin package
+tests/              Local settings API security checks
 ```
-
-`ClickyInputHelper/` is kept in the repository for related input experiments and utilities, but the current public package is built from `ClickyPlugin/`.
 
 ## Troubleshooting
 
-### The settings page does not connect
+### Settings do not open
 
-- Open Clicky from Logitech Options+ first.
-- Run the **Open Clicky Settings** action again. The local port may change if the preferred port is in use.
-- Check that Logitech Options+ and the plugin are running on the same PC.
+- Make sure Clicky is running in Logitech Options+.
+- Open **Clicky Settings** again; the local port can change if the preferred port is already in use.
+- Confirm Logitech Options+ and the plugin are running on the same PC.
 
-### Haptics do not fire
+### Haptics do not work
 
-- Make sure haptics are enabled.
-- Test a waveform with the Preview button first.
-- Confirm the MX Master 4 is the active supported device.
-- If the device filter is active, verify the correct mouse is selected.
-
-### The wrong mouse was selected
-
-- Open the settings page again.
-- Choose the correct device.
-- Clear saved Clicky data and bind again if needed.
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md).
+- Confirm the connected mouse supports haptic feedback.
+- Enable haptics for the button and try the waveform preview.
+- If device selection is enabled, check that the intended mouse is selected.
 
 ## Support
 
-- If you want to support the project, starring the repository helps.
-- If you want to support it directly, PayPal is available here:
-  https://paypal.me/dzintars999
+- Report bugs or request features through [GitHub Issues](https://github.com/avixityyt/Clicky/issues).
+- Project site: https://clicky.dzintarsit.lv/
+- Support development: [PayPal](https://paypal.me/dzintars999).
 
 ## License
 
-Apache License 2.0. See `LICENSE` and `NOTICE`.
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
