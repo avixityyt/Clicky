@@ -76,7 +76,6 @@ tests/              Local settings API security checks
 
 - Report bugs or request features through [GitHub Issues](https://github.com/avixityyt/Clicky/issues).
 - Project site: https://clicky.dzintarsit.lv/
-- Support development: [PayPal](https://paypal.me/dzintars999).
 
 ## License
 
