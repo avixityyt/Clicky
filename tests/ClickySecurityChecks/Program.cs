@@ -32,6 +32,13 @@ internal static class Program
         var html = await page.Content.ReadAsStringAsync();
         var match = Regex.Match(html, "name=\"clicky-session-token\" content=\"([A-F0-9]{64})\"");
         Require(match.Success, "page contains a random session token");
+        Require(html.Contains("href=\"/favicon.png\""), "page declares a local PNG favicon");
+        using var favicon = await client.GetAsync("/favicon.png");
+        var faviconBytes = await favicon.Content.ReadAsByteArrayAsync();
+        Require(favicon.StatusCode == HttpStatusCode.OK
+            && favicon.Content.Headers.ContentType?.MediaType == "image/png"
+            && faviconBytes.Length > 8
+            && faviconBytes[..8].SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }), "local favicon is served as a PNG image");
         var token = match.Groups[1].Value;
         Require(page.Headers.GetValues("Content-Security-Policy").Single().Contains("connect-src 'self'"), "outbound connections are restricted");
         Require(!html.Contains("analytics.dzintarsit.lv") && !html.Contains("fonts.googleapis.com"), "page has no remote scripts or fonts");

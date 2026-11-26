@@ -21,5 +21,6 @@
     <EmbeddedResource Include="..\..\ClickyPlugin\src\Assets\settings.html;..\..\ClickyPlugin\src\Assets\settings.js;..\..\ClickyPlugin\src\Assets\theme.js;..\..\ClickyPlugin\src\Assets\styles.css;..\..\ClickyPlugin\src\Assets\tokens.css;..\..\ClickyPlugin\src\Assets\CAnim-optimized.gif;..\..\ClickyPlugin\src\Assets\PlusJakartaSans.ttf">
       <LogicalName>Loupedeck.ClickyPlugin.Assets.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="..\..\ClickyPlugin\src\package\metadata\Icon256x256.png" LogicalName="Loupedeck.ClickyPlugin.Assets.favicon.png" />
   </ItemGroup>
 </Project>

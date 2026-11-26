@@ -228,6 +228,7 @@ internal sealed class ClickySettingsServer : IDisposable
             {
               var asset = path switch
               {
+                                "/favicon.png" => ("favicon.png", "image/png"),
                 "/tokens.css" => ("tokens.css", "text/css; charset=utf-8"),
                 "/assets/styles.css" => ("styles.css", "text/css; charset=utf-8"),
                 "/assets/settings.js" => ("settings.js", "application/javascript; charset=utf-8"),

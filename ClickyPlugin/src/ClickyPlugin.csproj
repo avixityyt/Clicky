@@ -43,6 +43,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Assets\settings.html;Assets\settings.js;Assets\theme.js;Assets\styles.css;Assets\tokens.css;Assets\CAnim-optimized.gif;Assets\PlusJakartaSans.ttf" />
+    <EmbeddedResource Include="package\metadata\Icon256x256.png" LogicalName="Loupedeck.ClickyPlugin.Assets.favicon.png" />
   </ItemGroup>
 
   <Target Name="CopyPackage" AfterTargets="PostBuildEvent">
