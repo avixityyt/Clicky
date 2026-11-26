@@ -6,6 +6,7 @@
 - Require a session token and reject cross-origin requests to local settings APIs.
 - Limit device-picker click samples to temporary in-memory capture and remove per-click logging.
 - Remove the legacy helper input-injection endpoint and add local API security checks.
+- Use the bundled Clicky app icon as the local settings tab favicon.
 
 ## 1.0.4
 
